@@ -1,0 +1,45 @@
+providers:
+  llm:
+    default: "ollama"
+    ollama:
+      model: "mistral:7b-instruct-q4_K_M"
+      base_url: "http://ollama:11434"
+      temperature: 0.7
+      max_tokens: 2000
+  image:
+    default: "huggingface"
+    huggingface:
+      model: "stabilityai/stable-diffusion-xl-base-1.0"
+      api_base: "https://api-inference.huggingface.co/models"
+      width: 1024
+      height: 1024
+      num_inference_steps: 30
+  vlm:
+    default: "ollama"
+    ollama:
+      model: "llava:7b-v1.6-mistral-q4_K_M"
+      base_url: "http://ollama:11434"
+      temperature: 0.3
+      max_tokens: 1000
+
+# Generation parameters
+generation:
+  num_prompts: 5
+  image_format: "PNG"
+  save_path: "./data/images"
+
+# Evaluation parameters
+evaluation:
+  few_shot_examples: 3
+  pctr_scale: 0.0  # Minimum pCTR
+  pctr_max: 1.0    # Maximum pCTR
+
+# Future cloud providers (commented for future use)
+# openai:
+#   model: "gpt-4o"
+#   api_key: "${OPENAI_API_KEY}"
+# anthropic:
+#   model: "claude-3-sonnet"
+#   api_key: "${ANTHROPIC_API_KEY}"
+
+

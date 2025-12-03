@@ -1,0 +1,75 @@
+version: '3.8'
+
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: creativa-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    deploy:
+      resources:
+        limits:
+          memory: 10G
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:11434/api/tags"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+  orchestrator:
+    build:
+      context: ./services/orchestrator
+      dockerfile: Dockerfile
+    container_name: creativa-orchestrator
+    depends_on:
+      ollama:
+        condition: service_healthy
+    volumes:
+      - ./data:/app/data
+      - ./config:/app/config
+      - ./shared:/app/shared
+    env_file:
+      - .env
+    environment:
+      - OLLAMA_BASE_URL=http://ollama:11434
+    working_dir: /app
+
+  api:
+    build:
+      context: ./services/api
+      dockerfile: Dockerfile
+    container_name: creativa-api
+    ports:
+      - "8000:8000"
+    depends_on:
+      - orchestrator
+    volumes:
+      - ./data:/app/data
+      - ./shared:/app/shared
+    env_file:
+      - .env
+    environment:
+      - API_HOST=0.0.0.0
+      - API_PORT=8000
+
+  web:
+    build:
+      context: ./services/web
+      dockerfile: Dockerfile
+    container_name: creativa-web
+    ports:
+      - "7860:7860"
+    depends_on:
+      - api
+    volumes:
+      - ./data:/app/data
+    environment:
+      - API_URL=http://api:8000
+
+volumes:
+  ollama_data:
+
+
