@@ -22,3 +22,5 @@ ENV PYTHONPATH=/app:/app/shared
 CMD ["python", "-m", "web.app"]
 
 
+
+

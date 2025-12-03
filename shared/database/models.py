@@ -72,3 +72,5 @@ class Evaluation(Base):
     campaign = relationship("Campaign", back_populates="evaluations")
 
 
+
+

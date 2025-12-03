@@ -13,3 +13,5 @@ docker exec creativa-ollama ollama pull llava:7b-v1.6-mistral-q4_K_M
 echo "Models initialized successfully!"
 
 
+
+
